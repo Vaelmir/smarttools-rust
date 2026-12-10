@@ -1,0 +1,35 @@
+api = "0.2"
+capabilities = ["registries"]
+description = "Passive utility tool-swapping mod. Migrated from the legacy .hnmod format and ported to the current native-hook API."
+id = "smarttools"
+name = "SmartTools"
+side = "client"
+version = "1.0.0"
+
+[native]
+game = "26.3"
+horizon = "11cd4438f756aa5ed1fb90802dfde0cf7a9e38be"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+[[native.mixin]]
+helper = "src/mixins/tick.rs"
+id = "tick"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::client_tick_pre::Game<'_>::native_client_tick_pre"
+
+[[native.mixin.bindings]]
+name = "game"
+ty = "&mut crate::game::Game<'_>"
+value = "&mut *self"
+
+[[native.module]]
+file = "crates/horizon-client/src/game.rs"
+id = "runtime"
+name = "port_smarttools"
+source = "src/modules/runtime.rs"
+
+[[native.module]]
+file = "crates/horizon-client/src/game.rs"
+id = "game_side"
+name = "port_smarttools_game"
+source = "src/modules/game_side.rs"

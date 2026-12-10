@@ -1,8 +1,7 @@
 [package]
-name = "smarttools"
-version = "1.0.0"
+name = "mod-smarttools"
+version = "0.1.0"
 edition = "2024"
-publish = false
 
-[lib]
-path = "mixins/smarttools/runtime.rs"
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
